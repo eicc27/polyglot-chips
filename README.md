@@ -1,6 +1,6 @@
 # polyglot-chips
 
-Community & first-party **hot-swappable YAML Web Chip plugin suites** for [Polyglot](https://github.com/eicc27/polyglot).
+Community & first-party **hot-swappable YAML Web Chip plugin suites** for [Polyglot](https://github.com/eicc27/polyglot-client).
 
 Transform noisy cloud console URLs, observability links, database dashboards, and documentation links in your AI agent chats into **recognizable brand-native inline Web Chips** and **interactive cards with domain-specific quick actions** — loaded and unloaded in batch with zero restart.
 
