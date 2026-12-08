@@ -1,0 +1,107 @@
+id: aliyun-rocketmq
+name: Aliyun RocketMQ (ApsaraMQ)
+description: XConsole-styled ApsaraMQ for RocketMQ cards with verified Topics and Consumer Groups deep links for /instance/{region}/{instanceId}.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - rocketmq.console.aliyun.com
+    - ons.console.aliyun.com
+    - rocketmq.console.alibabacloud.com
+    - ons.console.alibabacloud.com
+
+chip:
+  siteName: Aliyun RocketMQ
+  badge: MQ
+  labelTemplate: "{seg3} · {seg2}"
+  tooltip: Alibaba Cloud ApsaraMQ for RocketMQ
+  style: tinted
+  color: "#00897B"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#EFFAF8"
+    textColor: "#0B534B"
+    borderColor: "#A6DFD7"
+    badgeBackground: "#00897B"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#00897B"
+  dark:
+    background: "#102422"
+    textColor: "#C5F2EC"
+    borderColor: "#1E524B"
+    badgeBackground: "#00897B"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#2DD4BF"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#00897B", "#0070CC"]
+  accentThickness: 3
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open RocketMQ
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#00897B"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#E6F6F4"
+    badgeText: "#00695C"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#2DD4BF"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#123833"
+    badgeText: "#5EEAD4"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: rmq_topics
+    label: Topics
+    tooltip: Open Topics list for RocketMQ instance {seg3}
+    icon: pipelines
+    action: openUrl
+    url: "{origin}/instance/{seg2}/{seg3}/topics"
+    style: secondary
+  - id: rmq_groups
+    label: Groups
+    tooltip: Open Consumer Groups for RocketMQ instance {seg3}
+    icon: branch
+    action: openUrl
+    url: "{origin}/instance/{seg2}/{seg3}/groups"
+    style: secondary
+  - id: rmq_triage_lag
+    label: Triage Lag / DLQ
+    tooltip: Ask agent to diagnose consumer lag, dead-letter messages, and rebalance issues
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me troubleshoot RocketMQ consumer lag, retry/dead-letter queue buildup, or message delivery latency for {url} (instance: {seg3}, region: {seg2})."
+    style: tonal

@@ -1,0 +1,107 @@
+id: aliyun-arms
+name: Aliyun ARMS (APM & Prometheus)
+description: XConsole-styled ARMS cards supporting /next#/apmApp, #/promDetail, and #/alarm/alert deep links across domestic and international consoles.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - arms.console.aliyun.com
+    - arms.console.alibabacloud.com
+    - trace.console.aliyun.com
+    - trace.console.alibabacloud.com
+
+chip:
+  siteName: Aliyun ARMS
+  badge: ARMS
+  labelTemplate: "{fseg1} · {fseg2} · {fseg3}"
+  tooltip: Alibaba Cloud ARMS Observability & APM
+  style: tinted
+  color: "#5B5BD6"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#F4F4FE"
+    textColor: "#333399"
+    borderColor: "#C7C7F5"
+    badgeBackground: "#5B5BD6"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#5B5BD6"
+  dark:
+    background: "#1B1B30"
+    textColor: "#D8D8FC"
+    borderColor: "#38386B"
+    badgeBackground: "#5B5BD6"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#818CF8"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#5B5BD6", "#0070CC"]
+  accentThickness: 3
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open ARMS
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#5B5BD6"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#ECECFE"
+    badgeText: "#3F3FB5"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#818CF8"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#26264A"
+    badgeText: "#A5B4FC"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: arms_alerts
+    label: Alert Events
+    tooltip: Open ARMS Alert Management & Event History
+    icon: bolt
+    action: openUrl
+    url: "{origin}/#/alarm/alert"
+    style: secondary
+  - id: arms_apm_apps
+    label: APM Apps
+    tooltip: Open ARMS Application Monitoring list for region {fseg2}
+    icon: checks
+    action: openUrl
+    url: "{origin}/next#/apmApp/{fseg2}/appList"
+    style: secondary
+  - id: arms_diagnose
+    label: Diagnose Trace
+    tooltip: Ask agent to investigate trace bottlenecks, JVM/Go metrics, and alert root causes
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me diagnose latency spikes, slow OpenTelemetry/ARMS traces, or alert triggers for this ARMS console view: {url} (route: {fragment})."
+    style: tonal

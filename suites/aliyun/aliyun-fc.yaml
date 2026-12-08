@@ -1,0 +1,106 @@
+id: aliyun-fc
+name: Aliyun Function Compute (FC)
+description: XConsole-styled Function Compute 3.0 cards with regional /functions deep link and cold-start / concurrency troubleshooting.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - fcnext.console.aliyun.com
+    - fc.console.aliyun.com
+    - fcnext.console.alibabacloud.com
+    - fc.console.alibabacloud.com
+
+chip:
+  siteName: Aliyun FC
+  badge: FC
+  labelTemplate: "{slug} · {seg1}"
+  tooltip: Alibaba Cloud Function Compute (FC 3.0)
+  style: tinted
+  color: "#722ED1"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#F9F0FF"
+    textColor: "#4B1D8C"
+    borderColor: "#D3ADF7"
+    badgeBackground: "#722ED1"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#722ED1"
+  dark:
+    background: "#1F1530"
+    textColor: "#E5D0FC"
+    borderColor: "#482678"
+    badgeBackground: "#722ED1"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#C084FC"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#722ED1", "#0070CC"]
+  accentThickness: 3
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open FC
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#722ED1"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#F3E8FF"
+    badgeText: "#5B21B6"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#C084FC"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#2D1C47"
+    badgeText: "#D8B4FE"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: fc_functions
+    label: Functions
+    tooltip: Open all Function Compute functions in region {seg1}
+    icon: repo
+    action: openUrl
+    url: "{origin}/{seg1}/functions"
+    style: secondary
+  - id: fc_docs
+    label: FC Docs
+    icon: docs
+    action: openUrl
+    url: "https://help.aliyun.com/zh/functioncompute/"
+    style: outlined
+  - id: fc_debug
+    label: Debug Function
+    tooltip: Ask agent to inspect FC cold starts, concurrency limits, VPC ENI, and invocation errors
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me debug this Aliyun Function Compute resource ({url}, region: {seg1}, function: {slug}): investigate cold starts, timeouts, concurrency throttling, and trigger config."
+    style: tonal

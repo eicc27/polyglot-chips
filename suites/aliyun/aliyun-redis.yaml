@@ -1,0 +1,107 @@
+id: aliyun-redis
+name: Aliyun Tair / Redis
+description: XConsole-styled Tair & ApsaraDB for Redis cards supporting /Redis/instance/{RegionId}/{InstanceId} paths with CLI and hot-key triage.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - kvstore.console.aliyun.com
+    - tair.console.aliyun.com
+    - kvstore.console.alibabacloud.com
+    - tair.console.alibabacloud.com
+
+chip:
+  siteName: Aliyun Tair
+  badge: Redis
+  labelTemplate: "{seg4} · {seg3}"
+  tooltip: Alibaba Cloud Tair / ApsaraDB for Redis Console
+  style: tinted
+  color: "#C9342C"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#FEF2F2"
+    textColor: "#8B1D17"
+    borderColor: "#F5BDB9"
+    badgeBackground: "#C9342C"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#C9342C"
+  dark:
+    background: "#291415"
+    textColor: "#FAD2CF"
+    borderColor: "#5E2421"
+    badgeBackground: "#C9342C"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#F87171"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: leftRail
+  accentColors: ["#C9342C", "#FF6A00"]
+  accentThickness: 3
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open Tair
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#C9342C"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#FCE8E6"
+    badgeText: "#A50E0E"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#F87171"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#3B1818"
+    badgeText: "#FCA5A5"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: redis_instances
+    label: Region List
+    tooltip: Open all Redis/Tair instances in region {seg3}
+    icon: repo
+    action: openUrl
+    url: "{origin}/Redis/instance/{seg3}"
+    style: secondary
+  - id: redis_cli
+    label: Copy CLI
+    tooltip: Copy aliyun CLI command to describe this Tair/Redis instance
+    icon: terminal
+    action: copyText
+    text: "aliyun r-kvstore DescribeInstanceAttribute --InstanceId {seg4}"
+    style: outlined
+  - id: redis_hot_keys
+    label: Hot Keys & Mem
+    tooltip: Ask agent to diagnose Redis big keys, hot keys, and eviction pressure
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me diagnose hot keys, big keys, memory fragmentation, or proxy latency on this Aliyun Tair/Redis instance: {url} (instance: {seg4}, region: {seg3})."
+    style: tonal

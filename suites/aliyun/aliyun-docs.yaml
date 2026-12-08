@@ -1,0 +1,109 @@
+id: aliyun-docs
+name: Alibaba Cloud Documentation
+description: Clean editorial documentation cards supporting help.aliyun.com/zh/, legacy /document_detail/{id}.html, and alibabacloud.com/help/en/.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 95
+extends: none
+
+match:
+  domains:
+    - help.aliyun.com
+    - alibabacloud.com
+  pathRegex: "^/(?:zh|en|ja|help|document_detail)(?:/|$)"
+
+chip:
+  siteName: Aliyun Docs
+  badge: DOC
+  labelTemplate: "{seg2} · {slug}"
+  tooltip: Alibaba Cloud Official Documentation
+  style: tinted
+  color: "#FF6A00"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#FFF7F0"
+    textColor: "#8F3B00"
+    borderColor: "#FBC79E"
+    badgeBackground: "#FF6A00"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#FF6A00"
+  dark:
+    background: "#26170E"
+    textColor: "#FFD7B8"
+    borderColor: "#633214"
+    badgeBackground: "#FF6A00"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#FB923C"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#FF6A00"]
+  accentThickness: 3
+  serifTitle: true
+  titleBottomRule: true
+  metricsLayout: editorialStrip
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Read Doc
+  openButtonIcon: docs
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#FFF0E5"
+    badgeText: "#C24F00"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#FB923C"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#3B1E0D"
+    badgeText: "#FDBA74"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: aliyun_docs_summarize
+    label: Summarize Doc
+    tooltip: Ask agent to extract key concepts, quotas, and caveats from this doc
+    icon: sparkle
+    action: askAgent
+    prompt: "Read and summarize this Alibaba Cloud documentation page ({url}), highlighting key configuration steps, quotas/limits, and production gotchas."
+    style: tonal
+  - id: aliyun_docs_iac
+    label: Terraform / CLI
+    tooltip: Ask agent to turn this doc into working Alibaba Cloud CLI or Terraform HCL
+    icon: code
+    action: askAgent
+    prompt: "Based on {url}, generate a clean Alibaba Cloud Terraform (`alicloud`) snippet and equivalent `aliyun` CLI commands for this feature."
+    style: secondary
+  - id: aliyun_docs_copy_md
+    label: Copy MD
+    icon: copy
+    action: copyText
+    text: "[Aliyun Docs: {slug}]({url})"
+    style: outlined

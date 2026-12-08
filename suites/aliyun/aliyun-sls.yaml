@@ -1,0 +1,114 @@
+id: aliyun-sls
+name: Aliyun SLS (Simple Log Service)
+description: XConsole-styled Simple Log Service cards with project/logstore extraction, Dashboards/Alerts deep links, and SLS SQL error diagnostics.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - sls.console.aliyun.com
+    - sls4service.console.aliyun.com
+    - sls.console.alibabacloud.com
+    - sls4service.console.alibabacloud.com
+
+chip:
+  siteName: Aliyun SLS
+  badge: SLS
+  labelTemplate: "{seg3}/{seg5} · {q:slsRegion}{q:region}"
+  tooltip: Alibaba Cloud Simple Log Service (SLS)
+  style: tinted
+  color: "#0089A7"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#F0F9FB"
+    textColor: "#0B4F6C"
+    borderColor: "#A5DBE6"
+    badgeBackground: "#0089A7"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#0089A7"
+  dark:
+    background: "#11222A"
+    textColor: "#CBEFF6"
+    borderColor: "#1F4D5D"
+    badgeBackground: "#0089A7"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#38BDF8"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#0089A7", "#0070CC"]
+  accentThickness: 3
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open SLS
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#0089A7"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#E6F5F8"
+    badgeText: "#006D85"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#38BDF8"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#143542"
+    badgeText: "#67E8F9"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: sls_dashboards
+    label: Dashboards
+    tooltip: Open dashboards for SLS project {seg3}
+    icon: checks
+    action: openUrl
+    url: "{origin}/lognext/project/{seg3}/dashboard"
+    style: secondary
+  - id: sls_alerts
+    label: Alerts
+    tooltip: Open alert rules for SLS project {seg3}
+    icon: bolt
+    action: openUrl
+    url: "{origin}/lognext/project/{seg3}/alert"
+    style: secondary
+  - id: sls_copy_error_sql
+    label: Error SQL
+    tooltip: Copy SLS error aggregation query
+    icon: copy
+    action: copyText
+    text: "* and (ERROR or Exception) | select date_trunc('minute', __time__) as minute, count(*) as errors group by minute order by minute desc limit 100"
+    style: outlined
+  - id: sls_analyze_logs
+    label: Analyze Logs
+    tooltip: Ask agent to write SLS search/SQL queries for this logstore
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me write SLS search and SQL queries to diagnose errors, slow requests, and anomalies for {url} (project: {seg3}, logstore: {seg5})."
+    style: tonal

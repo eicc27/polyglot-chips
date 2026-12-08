@@ -1,0 +1,112 @@
+id: aliyun-oss
+name: Aliyun OSS (Object Storage Service)
+description: XConsole-styled OSS bucket cards with verified /object and /data-security/cors deep links plus ossutil URI copy.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - oss.console.aliyun.com
+    - oss.console.alibabacloud.com
+
+chip:
+  siteName: Aliyun OSS
+  badge: OSS
+  labelTemplate: "{seg3} · {seg2}"
+  tooltip: Alibaba Cloud Object Storage Service (OSS)
+  style: tinted
+  color: "#D48806"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#FFFBEB"
+    textColor: "#784B00"
+    borderColor: "#F3D185"
+    badgeBackground: "#D48806"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#D48806"
+  dark:
+    background: "#261E0D"
+    textColor: "#FDE68A"
+    borderColor: "#5C4514"
+    badgeBackground: "#D48806"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#FBBF24"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#D48806", "#0070CC"]
+  accentThickness: 3
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open OSS
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#D48806"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#FEF3C7"
+    badgeText: "#92400E"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#FBBF24"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#3B2D0F"
+    badgeText: "#FDE68A"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: oss_objects
+    label: Objects
+    tooltip: Open object file browser for bucket {seg3}
+    icon: repo
+    action: openUrl
+    url: "{origin}/bucket/{seg2}/{seg3}/object"
+    style: secondary
+  - id: oss_cors
+    label: CORS & Security
+    tooltip: Open data-security/cors configuration for bucket {seg3}
+    icon: checks
+    action: openUrl
+    url: "{origin}/bucket/{seg2}/{seg3}/data-security/cors"
+    style: secondary
+  - id: oss_copy_ossutil
+    label: Copy ossutil
+    tooltip: Copy ossutil listing command for bucket {seg3}
+    icon: terminal
+    action: copyText
+    text: "ossutil ls oss://{seg3}/"
+    style: outlined
+  - id: oss_audit_acl
+    label: Audit Policy
+    tooltip: Ask agent to review bucket policies, lifecycle rules, and CORS safety
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me review OSS bucket ACL, bucket policy, lifecycle rules, and CORS safety for {url} (bucket: {seg3}, region: {seg2})."
+    style: tonal

@@ -1,0 +1,105 @@
+id: aliyun-ecs
+name: Aliyun ECS (Elastic Compute Service)
+description: XConsole-styled ECS cards with Aliyun orange compute accent, region instance list deep links, CLI DescribeInstances copy, and host triage.
+author: polyglot-chips
+version: 1.0.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - ecs.console.aliyun.com
+    - ecs.console.alibabacloud.com
+
+chip:
+  siteName: Aliyun ECS
+  badge: ECS
+  labelTemplate: "{seg2} · {q:regionId}"
+  tooltip: Alibaba Cloud Elastic Compute Service (ECS)
+  style: tinted
+  color: "#FF6A00"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2
+  light:
+    background: "#FFF5ED"
+    textColor: "#8F3B00"
+    borderColor: "#FBC79E"
+    badgeBackground: "#FF6A00"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#FF6A00"
+  dark:
+    background: "#29180D"
+    textColor: "#FFD7B8"
+    borderColor: "#6B3410"
+    badgeBackground: "#FF6A00"
+    badgeTextColor: "#FFFFFF"
+    iconColor: "#FB923C"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#FF6A00", "#0070CC"]
+  accentThickness: 3
+  primaryButtonBackground: "#0070CC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open ECS
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#F7F8FA"
+    borderColor: "#DEDEDE"
+    dividerColor: "#EBECEC"
+    badgeBackground: "#FFF0E5"
+    badgeText: "#C24F00"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#CCCCCC"
+  dark:
+    surface: "#161922"
+    headerBackground: "#1C202B"
+    headerText: "#F0F2F5"
+    headerMuted: "#94A3B8"
+    headerIconColor: "#FB923C"
+    footerBackground: "#1A1E28"
+    borderColor: "#2B3242"
+    dividerColor: "#252B3A"
+    badgeBackground: "#3B1E0D"
+    badgeText: "#FDBA74"
+    secondaryButtonBackground: "#1F2533"
+    secondaryButtonText: "#E2E8F0"
+    secondaryButtonBorder: "#363F54"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: ecs_region_list
+    label: Region List
+    tooltip: Open all ECS instances in region {q:regionId}
+    icon: repo
+    action: openUrl
+    url: "{origin}/server/region/{q:regionId}"
+    style: secondary
+  - id: ecs_cli
+    label: Copy CLI
+    tooltip: Copy aliyun CLI command to inspect instances in {q:regionId}
+    icon: terminal
+    action: copyText
+    text: "aliyun ecs DescribeInstances --RegionId {q:regionId}"
+    style: outlined
+  - id: ecs_troubleshoot
+    label: Troubleshoot Host
+    tooltip: Ask agent to help diagnose ECS CPU/memory, security groups, or SSH connectivity
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me troubleshoot this Aliyun ECS instance ({url}, instance: {seg2}, region: {q:regionId}): check security group rules, cloud-init/systemd logs, disk I/O, and network reachability."
+    style: tonal
