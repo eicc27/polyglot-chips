@@ -1,0 +1,127 @@
+id: aliyun-polardbx
+name: Alibaba Cloud PolarDB-X
+description: Official Alibaba Cloud PolarDB-X / DRDS distributed database icon and XConsole chrome for pxc-* clusters with DMS SQL, DAS Insights, CLI, and sharding diagnostics.
+author: polyglot-chips
+version: 1.1.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - polardbx.console.aliyun.com
+    - drds.console.aliyun.com
+    - polardbx.console.alibabacloud.com
+    - drds.console.alibabacloud.com
+
+chip:
+  siteName: Alibaba Cloud PolarDB-X
+  badge: PolarDB-X
+  iconFile: icons/polardbx.svg
+  labelTemplate: "{fseg3} · {q:region}"
+  tooltip: Alibaba Cloud PolarDB-X (Distributed Cloud-Native SQL)
+  style: outlined
+  color: "#FF6A00"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2.5
+  mono: true
+  light:
+    background: "#FFFFFF"
+    hoverBackground: "#FFF8F3"
+    textColor: "#181818"
+    borderColor: "#D7D8D9"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#FFF2E8"
+    badgeTextColor: "#D95300"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#81848F"
+  dark:
+    background: "#1B1F27"
+    hoverBackground: "#232834"
+    textColor: "#F2F4F7"
+    borderColor: "#313745"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#2E2018"
+    badgeTextColor: "#FF8533"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#8B93A1"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#FF6A00"]
+  accentThickness: 2
+  primaryButtonBackground: "#1366EC"
+  primaryButtonText: "#FFFFFF"
+  primaryButtonBorder: "#1366EC"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open PolarDB-X
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#FAFAFB"
+    borderColor: "#D7D8D9"
+    dividerColor: "#EAEAEA"
+    badgeBackground: "#FFF2E8"
+    badgeText: "#D95300"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#D7D8D9"
+  dark:
+    surface: "#181C24"
+    headerBackground: "#202530"
+    headerText: "#F2F4F7"
+    headerMuted: "#9CA4AF"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#1C2029"
+    borderColor: "#2E3442"
+    dividerColor: "#2A303D"
+    badgeBackground: "#2E2018"
+    badgeText: "#FF8533"
+    primaryButtonBackground: "#1668DC"
+    primaryButtonBorder: "#1668DC"
+    secondaryButtonBackground: "#232834"
+    secondaryButtonText: "#E2E6EE"
+    secondaryButtonBorder: "#384050"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: polardbx_dms
+    label: DMS SQL
+    tooltip: Open Data Management Service (DMS) for distributed EXPLAIN & SQL console
+    icon: code
+    action: openUrl
+    url: "https://dms.aliyun.com/"
+    style: secondary
+  - id: polardbx_das
+    label: DAS Insights
+    tooltip: Open Database Autonomy Service (DAS) for CN/DN telemetry & slow SQL
+    icon: checks
+    action: openUrl
+    url: "https://hdm.console.aliyun.com/"
+    style: secondary
+  - id: polardbx_cli
+    label: Copy CLI
+    tooltip: Copy aliyun CLI command to inspect PolarDB-X instance attributes
+    icon: terminal
+    action: copyText
+    text: "aliyun polardbx DescribeDBInstanceAttribute --DBInstanceName {fseg3} --RegionId {q:region}"
+    style: outlined
+  - id: polardbx_sharding_audit
+    label: Analyze Sharding
+    tooltip: Ask agent to diagnose PolarDB-X partition keys, GSI fan-out, TSO/2PC latency, and CN/DN skew
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me analyze sharding/partition keys, Global Secondary Index (GSI) routing, distributed transaction latency, and CN/DN hotspots for this PolarDB-X cluster: {url} (instance: {fseg3}, region: {q:region})."
+    style: tonal

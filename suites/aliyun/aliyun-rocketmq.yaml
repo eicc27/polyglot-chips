@@ -1,8 +1,8 @@
 id: aliyun-rocketmq
-name: Aliyun RocketMQ (ApsaraMQ)
-description: XConsole-styled ApsaraMQ for RocketMQ cards with verified Topics and Consumer Groups deep links for /instance/{region}/{instanceId}.
+name: Alibaba Cloud RocketMQ (ApsaraMQ)
+description: Official Alibaba Cloud MQ icon and XConsole chrome with verified Topics and Consumer Groups deep links for /instance/{region}/{instanceId}.
 author: polyglot-chips
-version: 1.0.0
+version: 1.1.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,39 +17,50 @@ match:
     - ons.console.alibabacloud.com
 
 chip:
-  siteName: Aliyun RocketMQ
-  badge: MQ
+  siteName: ApsaraMQ for RocketMQ
+  badge: RocketMQ
+  iconFile: icons/rocketmq.svg
   labelTemplate: "{seg3} · {seg2}"
   tooltip: Alibaba Cloud ApsaraMQ for RocketMQ
-  style: tinted
-  color: "#00897B"
+  style: outlined
+  color: "#FF6A00"
   borderWidth: 1
   borderRadius: 4
   paddingX: 7
-  paddingY: 2
+  paddingY: 2.5
+  mono: true
   light:
-    background: "#EFFAF8"
-    textColor: "#0B534B"
-    borderColor: "#A6DFD7"
-    badgeBackground: "#00897B"
-    badgeTextColor: "#FFFFFF"
-    iconColor: "#00897B"
+    background: "#FFFFFF"
+    hoverBackground: "#FFF8F3"
+    textColor: "#181818"
+    borderColor: "#D7D8D9"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#FFF2E8"
+    badgeTextColor: "#D95300"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#81848F"
   dark:
-    background: "#102422"
-    textColor: "#C5F2EC"
-    borderColor: "#1E524B"
-    badgeBackground: "#00897B"
-    badgeTextColor: "#FFFFFF"
-    iconColor: "#2DD4BF"
+    background: "#1B1F27"
+    hoverBackground: "#232834"
+    textColor: "#F2F4F7"
+    borderColor: "#313745"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#2E2018"
+    badgeTextColor: "#FF8533"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#8B93A1"
 
 card:
   borderRadius: 6
   borderWidth: 1
   accentShape: topBar
-  accentColors: ["#00897B", "#0070CC"]
-  accentThickness: 3
-  primaryButtonBackground: "#0070CC"
+  accentColors: ["#FF6A00"]
+  accentThickness: 2
+  primaryButtonBackground: "#1366EC"
   primaryButtonText: "#FFFFFF"
+  primaryButtonBorder: "#1366EC"
   buttonRadius: 3
   buttonBorderWidth: 1
   openButtonLabel: Open RocketMQ
@@ -58,29 +69,31 @@ card:
     headerBackground: "#F7F8FA"
     headerText: "#181818"
     headerMuted: "#666666"
-    headerIconColor: "#00897B"
-    footerBackground: "#F7F8FA"
-    borderColor: "#DEDEDE"
-    dividerColor: "#EBECEC"
-    badgeBackground: "#E6F6F4"
-    badgeText: "#00695C"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#FAFAFB"
+    borderColor: "#D7D8D9"
+    dividerColor: "#EAEAEA"
+    badgeBackground: "#FFF2E8"
+    badgeText: "#D95300"
     secondaryButtonBackground: "#FFFFFF"
     secondaryButtonText: "#333333"
-    secondaryButtonBorder: "#CCCCCC"
+    secondaryButtonBorder: "#D7D8D9"
   dark:
-    surface: "#161922"
-    headerBackground: "#1C202B"
-    headerText: "#F0F2F5"
-    headerMuted: "#94A3B8"
-    headerIconColor: "#2DD4BF"
-    footerBackground: "#1A1E28"
-    borderColor: "#2B3242"
-    dividerColor: "#252B3A"
-    badgeBackground: "#123833"
-    badgeText: "#5EEAD4"
-    secondaryButtonBackground: "#1F2533"
-    secondaryButtonText: "#E2E8F0"
-    secondaryButtonBorder: "#363F54"
+    surface: "#181C24"
+    headerBackground: "#202530"
+    headerText: "#F2F4F7"
+    headerMuted: "#9CA4AF"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#1C2029"
+    borderColor: "#2E3442"
+    dividerColor: "#2A303D"
+    badgeBackground: "#2E2018"
+    badgeText: "#FF8533"
+    primaryButtonBackground: "#1668DC"
+    primaryButtonBorder: "#1668DC"
+    secondaryButtonBackground: "#232834"
+    secondaryButtonText: "#E2E6EE"
+    secondaryButtonBorder: "#384050"
 
 replaceBuiltInButtons: true
 buttons:

@@ -1,8 +1,8 @@
 id: aliyun-arms
-name: Aliyun ARMS (APM & Prometheus)
-description: XConsole-styled ARMS cards supporting /next#/apmApp, #/promDetail, and #/alarm/alert deep links across domestic and international consoles.
+name: Alibaba Cloud ARMS (APM & Prometheus)
+description: Official Alibaba Cloud ARMS icon and XConsole chrome supporting /next#/apmApp, #/promDetail, and #/alarm/alert deep links.
 author: polyglot-chips
-version: 1.0.0
+version: 1.1.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,39 +17,50 @@ match:
     - trace.console.alibabacloud.com
 
 chip:
-  siteName: Aliyun ARMS
+  siteName: Alibaba Cloud ARMS
   badge: ARMS
+  iconFile: icons/arms.svg
   labelTemplate: "{fseg1} · {fseg2} · {fseg3}"
   tooltip: Alibaba Cloud ARMS Observability & APM
-  style: tinted
-  color: "#5B5BD6"
+  style: outlined
+  color: "#FF6A00"
   borderWidth: 1
   borderRadius: 4
   paddingX: 7
-  paddingY: 2
+  paddingY: 2.5
+  mono: true
   light:
-    background: "#F4F4FE"
-    textColor: "#333399"
-    borderColor: "#C7C7F5"
-    badgeBackground: "#5B5BD6"
-    badgeTextColor: "#FFFFFF"
-    iconColor: "#5B5BD6"
+    background: "#FFFFFF"
+    hoverBackground: "#FFF8F3"
+    textColor: "#181818"
+    borderColor: "#D7D8D9"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#FFF2E8"
+    badgeTextColor: "#D95300"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#81848F"
   dark:
-    background: "#1B1B30"
-    textColor: "#D8D8FC"
-    borderColor: "#38386B"
-    badgeBackground: "#5B5BD6"
-    badgeTextColor: "#FFFFFF"
-    iconColor: "#818CF8"
+    background: "#1B1F27"
+    hoverBackground: "#232834"
+    textColor: "#F2F4F7"
+    borderColor: "#313745"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#2E2018"
+    badgeTextColor: "#FF8533"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#8B93A1"
 
 card:
   borderRadius: 6
   borderWidth: 1
   accentShape: topBar
-  accentColors: ["#5B5BD6", "#0070CC"]
-  accentThickness: 3
-  primaryButtonBackground: "#0070CC"
+  accentColors: ["#FF6A00"]
+  accentThickness: 2
+  primaryButtonBackground: "#1366EC"
   primaryButtonText: "#FFFFFF"
+  primaryButtonBorder: "#1366EC"
   buttonRadius: 3
   buttonBorderWidth: 1
   openButtonLabel: Open ARMS
@@ -58,29 +69,31 @@ card:
     headerBackground: "#F7F8FA"
     headerText: "#181818"
     headerMuted: "#666666"
-    headerIconColor: "#5B5BD6"
-    footerBackground: "#F7F8FA"
-    borderColor: "#DEDEDE"
-    dividerColor: "#EBECEC"
-    badgeBackground: "#ECECFE"
-    badgeText: "#3F3FB5"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#FAFAFB"
+    borderColor: "#D7D8D9"
+    dividerColor: "#EAEAEA"
+    badgeBackground: "#FFF2E8"
+    badgeText: "#D95300"
     secondaryButtonBackground: "#FFFFFF"
     secondaryButtonText: "#333333"
-    secondaryButtonBorder: "#CCCCCC"
+    secondaryButtonBorder: "#D7D8D9"
   dark:
-    surface: "#161922"
-    headerBackground: "#1C202B"
-    headerText: "#F0F2F5"
-    headerMuted: "#94A3B8"
-    headerIconColor: "#818CF8"
-    footerBackground: "#1A1E28"
-    borderColor: "#2B3242"
-    dividerColor: "#252B3A"
-    badgeBackground: "#26264A"
-    badgeText: "#A5B4FC"
-    secondaryButtonBackground: "#1F2533"
-    secondaryButtonText: "#E2E8F0"
-    secondaryButtonBorder: "#363F54"
+    surface: "#181C24"
+    headerBackground: "#202530"
+    headerText: "#F2F4F7"
+    headerMuted: "#9CA4AF"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#1C2029"
+    borderColor: "#2E3442"
+    dividerColor: "#2A303D"
+    badgeBackground: "#2E2018"
+    badgeText: "#FF8533"
+    primaryButtonBackground: "#1668DC"
+    primaryButtonBorder: "#1668DC"
+    secondaryButtonBackground: "#232834"
+    secondaryButtonText: "#E2E6EE"
+    secondaryButtonBorder: "#384050"
 
 replaceBuiltInButtons: true
 buttons:

@@ -1,97 +1,108 @@
 id: aliyun-console
-name: Aliyun General Console (Fallback)
-description: XConsole wildcard fallback covering RAM, KMS, VPC, SLB, ACR, MSE, DMS, Billing, and all other *.console.aliyun.com and *.console.alibabacloud.com services.
+name: Alibaba Cloud (Generic Fallback)
+description: Universal Alibaba Cloud fallback (priority 80) showing the official Alibaba Cloud logo for any other *.aliyun.com or *.alibabacloud.com product console, OpenAPI Explorer, billing, KMS, WAF, or product page not covered by a dedicated card.
 author: polyglot-chips
-version: 1.0.0
+version: 1.1.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
-priority: 82
+priority: 80
 extends: none
 
 match:
   domains:
     - "*.console.aliyun.com"
-    - home.console.aliyun.com
     - "*.console.alibabacloud.com"
-    - home.console.alibabacloud.com
+    - "*.aliyun.com"
+    - aliyun.com
+    - "*.alibabacloud.com"
+    - alibabacloud.com
 
 chip:
-  siteName: Aliyun Console
+  siteName: Alibaba Cloud
   badge: ALIYUN
+  iconFile: icons/aliyun.svg
   labelTemplate: "{host} · {slug}"
-  tooltip: Alibaba Cloud Management Console
+  tooltip: Alibaba Cloud (Generic Product / Console Fallback)
   style: outlined
   color: "#FF6A00"
-  borderColor: "#FF6A00"
-  hoverBorderColor: "#0070CC"
   borderWidth: 1
   borderRadius: 4
   paddingX: 7
-  paddingY: 2
+  paddingY: 2.5
+  mono: true
   light:
     background: "#FFFFFF"
-    textColor: "#333333"
-    borderColor: "#F3B68B"
-    badgeBackground: "#FFF0E5"
-    badgeTextColor: "#C24F00"
+    hoverBackground: "#FFF8F3"
+    textColor: "#181818"
+    borderColor: "#D7D8D9"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#FFF2E8"
+    badgeTextColor: "#D95300"
+    badgeRadius: 2.5
     iconColor: "#FF6A00"
+    arrowColor: "#81848F"
   dark:
-    background: "#161922"
-    textColor: "#E2E8F0"
-    borderColor: "#5C3016"
-    badgeBackground: "#3B1E0D"
-    badgeTextColor: "#FDBA74"
-    iconColor: "#FB923C"
+    background: "#1B1F27"
+    hoverBackground: "#232834"
+    textColor: "#F2F4F7"
+    borderColor: "#313745"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#2E2018"
+    badgeTextColor: "#FF8533"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#8B93A1"
 
 card:
   borderRadius: 6
   borderWidth: 1
   accentShape: topBar
   accentColors: ["#FF6A00"]
-  accentThickness: 3
-  primaryButtonBackground: "#0070CC"
+  accentThickness: 2
+  primaryButtonBackground: "#FF6A00"
   primaryButtonText: "#FFFFFF"
+  primaryButtonBorder: "#FF6A00"
   buttonRadius: 3
   buttonBorderWidth: 1
-  openButtonLabel: Open Console
+  openButtonLabel: Open Aliyun
   light:
     surface: "#FFFFFF"
     headerBackground: "#F7F8FA"
     headerText: "#181818"
     headerMuted: "#666666"
     headerIconColor: "#FF6A00"
-    footerBackground: "#F7F8FA"
-    borderColor: "#DEDEDE"
-    dividerColor: "#EBECEC"
-    badgeBackground: "#FFF0E5"
-    badgeText: "#C24F00"
+    footerBackground: "#FAFAFB"
+    borderColor: "#D7D8D9"
+    dividerColor: "#EAEAEA"
+    badgeBackground: "#FFF2E8"
+    badgeText: "#D95300"
     secondaryButtonBackground: "#FFFFFF"
     secondaryButtonText: "#333333"
-    secondaryButtonBorder: "#CCCCCC"
+    secondaryButtonBorder: "#D7D8D9"
   dark:
-    surface: "#161922"
-    headerBackground: "#1C202B"
-    headerText: "#F0F2F5"
-    headerMuted: "#94A3B8"
-    headerIconColor: "#FB923C"
-    footerBackground: "#1A1E28"
-    borderColor: "#2B3242"
-    dividerColor: "#252B3A"
-    badgeBackground: "#3B1E0D"
-    badgeText: "#FDBA74"
-    secondaryButtonBackground: "#1F2533"
-    secondaryButtonText: "#E2E8F0"
-    secondaryButtonBorder: "#363F54"
+    surface: "#181C24"
+    headerBackground: "#202530"
+    headerText: "#F2F4F7"
+    headerMuted: "#9CA4AF"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#1C2029"
+    borderColor: "#2E3442"
+    dividerColor: "#2A303D"
+    badgeBackground: "#2E2018"
+    badgeText: "#FF8533"
+    secondaryButtonBackground: "#232834"
+    secondaryButtonText: "#E2E6EE"
+    secondaryButtonBorder: "#384050"
 
 replaceBuiltInButtons: true
 buttons:
   - id: aliyun_console_ask
     label: Ask Agent
-    tooltip: Ask agent to help inspect or troubleshoot this Alibaba Cloud console page
+    tooltip: Ask agent to help inspect or troubleshoot this Alibaba Cloud page
     icon: sparkle
     action: askAgent
-    prompt: "Help me understand and troubleshoot this Alibaba Cloud console page: {url} (host: {host}, region: {q:region}{q:regionId})."
+    prompt: "Help me understand and troubleshoot this Alibaba Cloud page: {url} (host: {host}, region: {q:region}{q:regionId})."
     style: tonal
   - id: aliyun_console_docs
     label: Aliyun Docs

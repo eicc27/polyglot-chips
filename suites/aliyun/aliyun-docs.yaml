@@ -1,8 +1,8 @@
 id: aliyun-docs
 name: Alibaba Cloud Documentation
-description: Clean editorial documentation cards supporting help.aliyun.com/zh/, legacy /document_detail/{id}.html, and alibabacloud.com/help/en/.
+description: Authentic help.aliyun.com documentation cards with the official Alibaba Cloud logo, Docs Blue callout left rail, Copy MD, and Terraform/CLI helpers.
 author: polyglot-chips
-version: 1.0.0
+version: 1.1.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -16,74 +16,85 @@ match:
   pathRegex: "^/(?:zh|en|ja|help|document_detail)(?:/|$)"
 
 chip:
-  siteName: Aliyun Docs
-  badge: DOC
+  siteName: Alibaba Cloud Docs
+  badge: DOCS
+  iconFile: icons/aliyun.svg
   labelTemplate: "{seg2} · {slug}"
-  tooltip: Alibaba Cloud Official Documentation
-  style: tinted
-  color: "#FF6A00"
+  tooltip: Alibaba Cloud Official Documentation (help.aliyun.com)
+  style: outlined
+  color: "#1366EC"
   borderWidth: 1
   borderRadius: 4
   paddingX: 7
-  paddingY: 2
+  paddingY: 2.5
   light:
-    background: "#FFF7F0"
-    textColor: "#8F3B00"
-    borderColor: "#FBC79E"
-    badgeBackground: "#FF6A00"
-    badgeTextColor: "#FFFFFF"
+    background: "#FFFFFF"
+    hoverBackground: "#F2F8FF"
+    textColor: "#181818"
+    borderColor: "#D7D8D9"
+    hoverBorderColor: "#1366EC"
+    badgeBackground: "#F2F8FF"
+    badgeTextColor: "#1366EC"
+    badgeRadius: 2.5
     iconColor: "#FF6A00"
+    arrowColor: "#81848F"
   dark:
-    background: "#26170E"
-    textColor: "#FFD7B8"
-    borderColor: "#633214"
-    badgeBackground: "#FF6A00"
-    badgeTextColor: "#FFFFFF"
-    iconColor: "#FB923C"
+    background: "#1B1F27"
+    hoverBackground: "#1E2636"
+    textColor: "#F2F4F7"
+    borderColor: "#313745"
+    hoverBorderColor: "#3B82F6"
+    badgeBackground: "#142646"
+    badgeTextColor: "#60A5FA"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#8B93A1"
 
 card:
   borderRadius: 6
   borderWidth: 1
-  accentShape: topBar
-  accentColors: ["#FF6A00"]
+  accentShape: leftRail
+  accentColors: ["#1366EC"]
   accentThickness: 3
-  serifTitle: true
   titleBottomRule: true
   metricsLayout: editorialStrip
-  primaryButtonBackground: "#0070CC"
+  primaryButtonBackground: "#1366EC"
   primaryButtonText: "#FFFFFF"
+  primaryButtonBorder: "#1366EC"
   buttonRadius: 3
   buttonBorderWidth: 1
   openButtonLabel: Read Doc
   openButtonIcon: docs
   light:
     surface: "#FFFFFF"
-    headerBackground: "#F7F8FA"
+    headerBackground: "#FFFFFF"
     headerText: "#181818"
     headerMuted: "#666666"
     headerIconColor: "#FF6A00"
     footerBackground: "#F7F8FA"
-    borderColor: "#DEDEDE"
-    dividerColor: "#EBECEC"
-    badgeBackground: "#FFF0E5"
-    badgeText: "#C24F00"
+    borderColor: "#D7D8D9"
+    dividerColor: "#EAEAEA"
+    badgeBackground: "#F2F8FF"
+    badgeText: "#1366EC"
     secondaryButtonBackground: "#FFFFFF"
     secondaryButtonText: "#333333"
-    secondaryButtonBorder: "#CCCCCC"
+    secondaryButtonBorder: "#D7D8D9"
   dark:
-    surface: "#161922"
-    headerBackground: "#1C202B"
-    headerText: "#F0F2F5"
-    headerMuted: "#94A3B8"
-    headerIconColor: "#FB923C"
-    footerBackground: "#1A1E28"
-    borderColor: "#2B3242"
-    dividerColor: "#252B3A"
-    badgeBackground: "#3B1E0D"
-    badgeText: "#FDBA74"
-    secondaryButtonBackground: "#1F2533"
-    secondaryButtonText: "#E2E8F0"
-    secondaryButtonBorder: "#363F54"
+    surface: "#181C24"
+    headerBackground: "#1E232E"
+    headerText: "#F2F4F7"
+    headerMuted: "#9CA4AF"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#1C2029"
+    borderColor: "#2E3442"
+    dividerColor: "#2A303D"
+    badgeBackground: "#142646"
+    badgeText: "#60A5FA"
+    primaryButtonBackground: "#1668DC"
+    primaryButtonBorder: "#1668DC"
+    secondaryButtonBackground: "#232834"
+    secondaryButtonText: "#E2E6EE"
+    secondaryButtonBorder: "#384050"
 
 replaceBuiltInButtons: true
 buttons:
@@ -103,7 +114,8 @@ buttons:
     style: secondary
   - id: aliyun_docs_copy_md
     label: Copy MD
+    tooltip: Copy Markdown citation (matching help.aliyun.com 复制 MD 格式)
     icon: copy
     action: copyText
-    text: "[Aliyun Docs: {slug}]({url})"
+    text: "[Alibaba Cloud Docs: {slug}]({url})"
     style: outlined

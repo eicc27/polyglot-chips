@@ -1,0 +1,119 @@
+id: aliyun-das
+name: Alibaba Cloud DAS (Database Autonomy)
+description: Official Alibaba Cloud DAS icon and XConsole chrome for hdm.console.aliyun.com & das.console.aliyun.com slow SQL, autonomy alerts, and real-time DB diagnostics.
+author: polyglot-chips
+version: 1.1.0
+suite: aliyun
+suiteName: Alibaba Cloud (Aliyun)
+enabled: true
+priority: 96
+extends: none
+
+match:
+  domains:
+    - hdm.console.aliyun.com
+    - das.console.aliyun.com
+    - hdm.console.alibabacloud.com
+    - das.console.alibabacloud.com
+
+chip:
+  siteName: Alibaba Cloud DAS
+  badge: DAS
+  iconFile: icons/das.svg
+  labelTemplate: "{q:instanceId} · {fseg2}"
+  tooltip: Alibaba Cloud Database Autonomy Service (DAS / HDM)
+  style: outlined
+  color: "#FF6A00"
+  borderWidth: 1
+  borderRadius: 4
+  paddingX: 7
+  paddingY: 2.5
+  mono: true
+  light:
+    background: "#FFFFFF"
+    hoverBackground: "#FFF8F3"
+    textColor: "#181818"
+    borderColor: "#D7D8D9"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#FFF2E8"
+    badgeTextColor: "#D95300"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#81848F"
+  dark:
+    background: "#1B1F27"
+    hoverBackground: "#232834"
+    textColor: "#F2F4F7"
+    borderColor: "#313745"
+    hoverBorderColor: "#FF6A00"
+    badgeBackground: "#2E2018"
+    badgeTextColor: "#FF8533"
+    badgeRadius: 2.5
+    iconColor: "#FF6A00"
+    arrowColor: "#8B93A1"
+
+card:
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar
+  accentColors: ["#FF6A00"]
+  accentThickness: 2
+  primaryButtonBackground: "#1366EC"
+  primaryButtonText: "#FFFFFF"
+  primaryButtonBorder: "#1366EC"
+  buttonRadius: 3
+  buttonBorderWidth: 1
+  openButtonLabel: Open DAS
+  light:
+    surface: "#FFFFFF"
+    headerBackground: "#F7F8FA"
+    headerText: "#181818"
+    headerMuted: "#666666"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#FAFAFB"
+    borderColor: "#D7D8D9"
+    dividerColor: "#EAEAEA"
+    badgeBackground: "#FFF2E8"
+    badgeText: "#D95300"
+    secondaryButtonBackground: "#FFFFFF"
+    secondaryButtonText: "#333333"
+    secondaryButtonBorder: "#D7D8D9"
+  dark:
+    surface: "#181C24"
+    headerBackground: "#202530"
+    headerText: "#F2F4F7"
+    headerMuted: "#9CA4AF"
+    headerIconColor: "#FF6A00"
+    footerBackground: "#1C2029"
+    borderColor: "#2E3442"
+    dividerColor: "#2A303D"
+    badgeBackground: "#2E2018"
+    badgeText: "#FF8533"
+    primaryButtonBackground: "#1668DC"
+    primaryButtonBorder: "#1668DC"
+    secondaryButtonBackground: "#232834"
+    secondaryButtonText: "#E2E6EE"
+    secondaryButtonBorder: "#384050"
+
+replaceBuiltInButtons: true
+buttons:
+  - id: das_dms
+    label: DMS SQL
+    tooltip: Open Data Management Service (DMS) to inspect execution plans
+    icon: code
+    action: openUrl
+    url: "https://dms.aliyun.com/"
+    style: secondary
+  - id: das_docs
+    label: DAS Docs
+    icon: docs
+    action: openUrl
+    url: "https://help.aliyun.com/zh/das/"
+    style: outlined
+  - id: das_triage
+    label: Slow SQL Triage
+    tooltip: Ask agent to diagnose slow SQL digests, missing indexes, deadlocks, and CPU/IOPS spikes
+    icon: sparkle
+    action: askAgent
+    prompt: "Help me analyze DAS database diagnostics for {url} (instance: {q:instanceId}, view: {fragment}): identify top slow SQL patterns, index recommendations, lock waits, and throttling thresholds."
+    style: tonal

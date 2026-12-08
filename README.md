@@ -2,7 +2,7 @@
 
 Community & first-party **hot-swappable YAML Web Chip plugin suites** for [Polyglot](https://github.com/eicc27/polyglot).
 
-Transform noisy cloud console URLs, observability links, database dashboards, and documentation links in your AI agent chats into **compact, color-coded inline Web Chips** and **interactive cards with domain-specific quick actions** — loaded and unloaded in batch with zero restart.
+Transform noisy cloud console URLs, observability links, database dashboards, and documentation links in your AI agent chats into **recognizable brand-native inline Web Chips** and **interactive cards with domain-specific quick actions** — loaded and unloaded in batch with zero restart.
 
 ![Aliyun Showcase Suite in Polyglot](./assets/aliyun-showcase.png)
 
@@ -12,7 +12,7 @@ Transform noisy cloud console URLs, observability links, database dashboards, an
 
 | Suite | Services | Highlights |
 | :--- | :--- | :--- |
-| **[Alibaba Cloud (`aliyun`)](./suites/aliyun/README.md)** | **12 plugins** (`SLS`, `ARMS`, `RocketMQ`, `PolarDB`, `RDS`, `Tair/Redis`, `ECS`, `OSS`, `ACK`, `FC`, `Aliyun Docs`, `General Console`) | Service-specific pure & gradient cards, SPA hash-route & query extraction (`region`, `project`, `logstore`, `clusterId`, `instanceId`), and one-click Agent troubleshooting & CLI copy actions |
+| **[Alibaba Cloud (`aliyun`)](./suites/aliyun/README.md)** | **26 plugins** (`PolarDB`, `PolarDB-X`, `DMS`, `DAS`, `DTS`, `RDS`, `Tair/Redis`, `SLS`, `ARMS`, `RocketMQ`, `RabbitMQ`, `Kafka`, `ECS`, `ACK`, `ACR`, `FC`, `MSE`, `OSS`, `SLB/ALB/NLB`, `VPC`, `CDN/ESA`, `RAM`, `Model Studio / Bailian`, `DataWorks / MaxCompute`, `Aliyun Docs`, `Generic Aliyun Fallback`) | Official Alibaba Cloud Design Center product SVGs (`#FF6A00`), authentic XConsole & `help.aliyun.com` chrome (Dark + Light), universal `*.aliyun.com` / `*.alibabacloud.com` fallback with the official Aliyun logo, SPA hash-route & query extraction, and one-click Agent triage & CLI copy actions |
 
 ---
 
@@ -25,7 +25,7 @@ Transform noisy cloud console URLs, observability links, database dashboards, an
    ```
 2. Open Polyglot → **Settings → Web Chips → Hot-Swappable Style Plugins**.
 3. Click **Import Suite** and select `polyglot-chips/suites/aliyun` (or select `polyglot-chips/suites` to import all suites at once).
-4. The entire suite hot-loads immediately as a single collapsible group (`Alibaba Cloud (Aliyun)`) that you can batch-toggle on/off or inspect per service.
+4. Polyglot imports both the `.yaml` plugins and sibling `icons/*.svg` assets automatically into a single collapsible group (`Alibaba Cloud (Aliyun)`) that you can batch-toggle on/off or inspect per service.
 
 ### Option 2: Direct Copy / Symlink into Polyglot's Plugins Directory
 Copy any suite folder straight into Polyglot's watched `web_chip_plugins/` folder:
@@ -33,7 +33,7 @@ Copy any suite folder straight into Polyglot's watched `web_chip_plugins/` folde
 - **macOS:** `~/Library/Application Support/Polyglot/web_chip_plugins/`
 - **Linux:** `~/.config/polyglot/web_chip_plugins/`
 
-Polyglot watches `web_chip_plugins/` recursively and hot-reloads changes automatically.
+Polyglot watches `web_chip_plugins/` recursively (including `.svg` assets) and hot-reloads changes automatically.
 
 ---
 
@@ -42,8 +42,8 @@ Polyglot watches `web_chip_plugins/` recursively and hot-reloads changes automat
 Every plugin is a standalone `.yaml` file. Files sharing a `suite:` ID (or placed inside the same subfolder) are automatically grouped for batch enable/disable/delete in Polyglot Settings.
 
 ```yaml
-id: aliyun-sls
-name: Aliyun SLS (Simple Log Service)
+id: aliyun-polardbx
+name: Alibaba Cloud PolarDB-X
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -51,56 +51,68 @@ priority: 96
 extends: none
 
 match:
-  domains: [sls.console.aliyun.com, sls4service.console.aliyun.com]
-  pathRegex: "^/lognext/project/([^/]+)/logsearch/([^/?#]+)"
-  # Optional: pathPrefix, fragmentRegex (for SPA #/... routes), urlRegex, schemes
+  domains: [polardbx.console.aliyun.com, drds.console.aliyun.com]
+  # Optional: pathPrefix, pathRegex, fragmentRegex (for SPA #/... routes), urlRegex, schemes
 
 chip:
-  siteName: Aliyun SLS
-  badge: SLS
-  labelTemplate: "{g1}/{g2} · {q:region}"
-  style: gradient         # pure | gradient | tinted | outlined
-  gradient:
-    colors: ["#0284C7", "#0EA5E9", "#06B6D4"]
-    angle: 135
-  textColor: "#FFFFFF"
-  borderRadius: 6
-  paddingX: 8
+  siteName: Alibaba Cloud PolarDB-X
+  badge: PolarDB-X
+  iconFile: icons/polardbx.svg      # Relative .svg next to this YAML (or inline `iconSvg: '<path .../>'`)
+  # preserveIconColors: false       # Set true for multicolor SVGs
+  labelTemplate: "{fseg3} · {q:region}"
+  style: outlined                   # pure | gradient | tinted | outlined
+  borderRadius: 4
+  paddingX: 7
   paddingY: 2.5
+  light:
+    background: "#FFFFFF"
+    textColor: "#181818"
+    borderColor: "#D7D8D9"
+    iconColor: "#FF6A00"
+  dark:
+    background: "#1B1F27"
+    textColor: "#F2F4F7"
+    borderColor: "#313745"
+    iconColor: "#FF6A00"
 
 card:
-  borderRadius: 12
-  borderWidth: 1.25
-  headerGradient:
-    colors: ["#0369A1", "#0284C7"]
-    angle: 120
-  headerText: "#FFFFFF"
-  accentShape: topBar     # none | topBar | leftRail
-  buttonRadius: 7
-  openButtonLabel: Open SLS
+  borderRadius: 6
+  borderWidth: 1
+  accentShape: topBar               # none | topBar | leftRail
+  accentColors: ["#FF6A00"]
+  accentThickness: 2
+  primaryButtonBackground: "#1366EC"
+  primaryButtonText: "#FFFFFF"
+  buttonRadius: 3
+  openButtonLabel: Open PolarDB-X
 
 replaceBuiltInButtons: true
 buttons:
-  - id: sls_ask_errors
-    label: Analyze Logs
+  - id: polardbx_dms
+    label: DMS SQL
+    icon: code
+    action: openUrl                 # openUrl | copyText | askAgent
+    url: "https://dms.aliyun.com/"
+    style: secondary
+  - id: polardbx_sharding_audit
+    label: Analyze Sharding
     icon: sparkle
-    action: askAgent      # openUrl | copyText | askAgent
-    prompt: "Help me write an SLS query to diagnose errors in project {g1} / logstore {g2} ({url})."
-    style: gradient
-    gradient: ["#0284C7", "#06B6D4"]
+    action: askAgent
+    prompt: "Analyze sharding keys and CN/DN hotspots for {url} ({fseg3})."
+    style: tonal
 ```
 
 ### Supported Template Tokens
 - **URL parts:** `{url}`, `{origin}`, `{scheme}`, `{host}`, `{path}`, `{query}`, `{fragment}`, `{site}`, `{title}`, `{slug}`, `{last}`
 - **Path segments:** `{seg1}` .. `{seg5}`
 - **SPA hash-route segments (`#/a/b/c`):** `{fseg1}` .. `{fseg5}`
-- **Query parameters (URI or `#fragment?k=v`):** `{q:region}`, `{q:regionId}`, `{q:instanceId}`, etc.
+- **Query parameters (URI or `#fragment?k=v`):** `{q:region}`, `{q:regionId}`, `{q:instanceId}`, `{q:ticketId}`, etc.
 - **Regex capture groups (`pathRegex` / `fragmentRegex` / `urlRegex`):** `{g1}` .. `{g5}`
 
 ---
 
 ## Contributing a New Suite
-1. Create a folder under `suites/<suite-id>/` with a `README.md` and one `.yaml` plugin per service/domain.
+1. Create a folder under `suites/<suite-id>/` with a `README.md`, optional `icons/*.svg`, and one `.yaml` plugin per service/domain.
 2. Give every plugin in the suite the same `suite: <suite-id>` and `suiteName: <Display Name>`.
 3. Set specific service cards to `priority: 95..98` and any wildcard suite fallback (like `*.console.<cloud>.com`) to `priority: 80..85`.
 4. Open a Pull Request!
