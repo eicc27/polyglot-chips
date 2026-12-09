@@ -12,7 +12,7 @@ Transform noisy cloud console URLs, observability links, database dashboards, an
 
 | Suite | Services | Highlights |
 | :--- | :--- | :--- |
-| **[Alibaba Cloud (`aliyun`)](./suites/aliyun/README.md)** | **26 plugins** (`PolarDB`, `PolarDB-X`, `DMS`, `DAS`, `DTS`, `RDS`, `Tair/Redis`, `SLS`, `ARMS`, `RocketMQ`, `RabbitMQ`, `Kafka`, `ECS`, `ACK`, `ACR`, `FC`, `MSE`, `OSS`, `SLB/ALB/NLB`, `VPC`, `CDN/ESA`, `RAM`, `Model Studio / Bailian`, `DataWorks / MaxCompute`, `Aliyun Docs`, `Generic Aliyun Fallback`) | Official Alibaba Cloud Design Center product SVGs (`#FF6A00`), authentic XConsole & `help.aliyun.com` chrome (Dark + Light), universal `*.aliyun.com` / `*.alibabacloud.com` fallback with the official Aliyun logo, SPA hash-route & query extraction, and one-click Agent triage & CLI copy actions |
+| **[Alibaba Cloud (`aliyun`)](./suites/aliyun/README.md)** | **27 plugins** (`PolarDB`, `PolarDB-X`, `DMS`, `DAS`, `DTS`, `RDS`, `Tair/Redis`, `SLS`, `ARMS`, `RocketMQ`, `RocketMQ 5.0 (rmqnext)`, `RabbitMQ`, `Kafka`, `ECS`, `ACK`, `ACR`, `FC`, `MSE`, `OSS`, `SLB/ALB/NLB`, `VPC`, `CDN/ESA`, `RAM`, `Model Studio / Bailian`, `DataWorks / MaxCompute`, `Aliyun Docs`, `Generic Aliyun Fallback`) | Official Alibaba Cloud Design Center product SVGs (`#FF6A00`), authentic XConsole & `help.aliyun.com` chrome (Dark + Light), universal `*.aliyun.com` / `*.alibabacloud.com` fallback with the official Aliyun logo, SPA hash-route & query extraction, and one-click Agent triage & CLI copy actions |
 
 ---
 

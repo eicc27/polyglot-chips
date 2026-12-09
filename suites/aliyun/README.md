@@ -1,13 +1,13 @@
 # Alibaba Cloud (`aliyun`) Web Chip Suite
 
-**26 hot-swappable YAML Web Chip plugins** styled directly from Alibaba Cloud's live **`aliyun.com` / `help.aliyun.com` / XConsole** visual grammar and official **Alibaba Cloud Design Center** product vector icons (`icons/*.svg`, `#FF6A00`), supporting both domestic (`*.aliyun.com`) and international (`*.alibabacloud.com`) consoles — including a universal priority-80 fallback (`aliyun-console.yaml`) that renders the official `[ - ]` Alibaba Cloud logo for any unknown `*.aliyun.com` or `*.alibabacloud.com` product.
+**27 hot-swappable YAML Web Chip plugins** styled directly from Alibaba Cloud's live **`aliyun.com` / `help.aliyun.com` / XConsole** visual grammar and official **Alibaba Cloud Design Center** product vector icons (`icons/*.svg`, `#FF6A00`), supporting both domestic (`*.aliyun.com`) and international (`*.alibabacloud.com`) consoles — including a universal priority-80 fallback (`aliyun-console.yaml`) that renders the official `[ - ]` Alibaba Cloud logo for any unknown `*.aliyun.com` or `*.alibabacloud.com` product.
 
 ## Visual Identity
 - **Official Product Icons (`#FF6A00`):** Every card renders its own official Alibaba Cloud Design Center SVG mark (`icons/*.svg`) instead of generic placeholders.
 - **Authentic XConsole Chrome:** Clean `#FFFFFF` / `#F7F8FA` (Light) and `#1B1F27` / `#202530` (Dark) enterprise surfaces, `#D7D8D9` / `#313745` hairlines, `2px #FF6A00` Alibaba Orange console top hairline, `#1366EC` Console Action Blue primary buttons, and crisp `3px–6px` Fusion radii.
 - **Authentic Docs Card (`help.aliyun.com`):** Mirrors Alibaba Cloud's documentation layout with the official `#FF6A00` `[ - ]` logo, `#1366EC` Docs Blue left callout rail, `#F2F8FF` `DOCS` tag, and `Copy MD` (`复制 MD 格式`).
 
-## Included Cards (26 Plugins)
+## Included Cards (27 Plugins)
 
 ### Databases & Data Autonomy (7)
 | Plugin File | Target Domains (`.aliyun.com` + `.alibabacloud.com`) | Priority | Key Actions |
@@ -20,12 +20,13 @@
 | `aliyun-rds.yaml` | `rdsnext.console.*`, `rds.console.*` | 96 | **DMS SQL**, **Copy CLI** (`DescribeDBInstanceAttribute`), **Slow SQL Audit** |
 | `aliyun-redis.yaml` | `kvstore.console.*`, `tair.console.*` | 96 | **Region List**, **Copy CLI** (`DescribeInstanceAttribute`), **Hot Keys & Mem** |
 
-### Observability & Messaging (5)
+### Observability & Messaging (6)
 | Plugin File | Target Domains (`.aliyun.com` + `.alibabacloud.com`) | Priority | Key Actions |
 | :--- | :--- | :---: | :--- |
 | `aliyun-sls.yaml` | `sls.console.*`, `sls4service.console.*` | 96 | **Dashboards**, **Alerts**, **Error SQL**, **Analyze Logs** |
 | `aliyun-arms.yaml` | `arms.console.*`, `trace.console.*` | 96 | **Alert Events** (`/#/alarm/alert`), **APM Apps**, **Diagnose Trace** |
 | `aliyun-rocketmq.yaml` | `rocketmq.console.*`, `ons.console.*` | 96 | **Topics**, **Groups**, **Triage Lag / DLQ** |
+| `aliyun-rocketmq-next.yaml` | `rmqnext.console.*` | 96 | **Dashboard**, **Topics**, **Groups**, **Triage Lag / DLQ** |
 | `aliyun-rabbitmq.yaml` | `amqp.console.*`, `rabbitmq.console.*` | 96 | **RabbitMQ Docs**, **Copy CLI**, **Triage Queues / DLX** |
 | `aliyun-kafka.yaml` | `kafka.console.*`, `alikafka.console.*` | 96 | **Kafka Docs**, **Triage Consumer Lag** |
 
@@ -58,4 +59,4 @@
 ## Install in Batch
 In Polyglot: **Settings → Web Chips → Hot-Swappable Style Plugins → Import Suite** → select `suites/aliyun`.
 
-All 26 plugins + 25 official product SVG icons load in one click under a single collapsible **Alibaba Cloud (Aliyun)** suite group.
+All 27 plugins + 25 official product SVG icons load in one click under a single collapsible **Alibaba Cloud (Aliyun)** suite group.
