@@ -1,8 +1,8 @@
 id: aliyun-rabbitmq
 name: Alibaba Cloud RabbitMQ (ApsaraMQ / AMQP)
-description: Official Alibaba Cloud AMQP/RabbitMQ icon and XConsole chrome for ApsaraMQ for RabbitMQ instances, vhosts, exchanges, queues, and DLX diagnostics.
+description: Alibaba Cloud AMQP/RabbitMQ console chip and card styling (live website favicon) for ApsaraMQ for RabbitMQ instances, vhosts, exchanges, queues, and DLX diagnostics.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: ApsaraMQ for RabbitMQ
   badge: RabbitMQ
-  iconFile: icons/rabbitmq.svg
   labelTemplate: "{fseg2}{seg3} · {seg1}{q:region}"
   tooltip: Alibaba Cloud ApsaraMQ for RabbitMQ (AMQP)
   style: outlined

@@ -1,11 +1,11 @@
 # Alibaba Cloud (`aliyun`) Web Chip Suite
 
-**27 hot-swappable YAML Web Chip plugins** styled directly from Alibaba Cloud's live **`aliyun.com` / `help.aliyun.com` / XConsole** visual grammar and official **Alibaba Cloud Design Center** product vector icons (`icons/*.svg`, `#FF6A00`), supporting both domestic (`*.aliyun.com`) and international (`*.alibabacloud.com`) consoles — including a universal priority-80 fallback (`aliyun-console.yaml`) that renders the official `[ - ]` Alibaba Cloud logo for any unknown `*.aliyun.com` or `*.alibabacloud.com` product.
+**27 hot-swappable YAML Web Chip plugins** for Alibaba Cloud domestic (`*.aliyun.com`) and international (`*.alibabacloud.com`) consoles and documentation (`help.aliyun.com`) — including a universal priority-80 fallback (`aliyun-console.yaml`) for any uncovered `*.aliyun.com` or `*.alibabacloud.com` page.
 
 ## Visual Identity
-- **Official Product Icons (`#FF6A00`):** Every card renders its own official Alibaba Cloud Design Center SVG mark (`icons/*.svg`) instead of generic placeholders.
-- **Authentic XConsole Chrome:** Clean `#FFFFFF` / `#F7F8FA` (Light) and `#1B1F27` / `#202530` (Dark) enterprise surfaces, `#D7D8D9` / `#313745` hairlines, `2px #FF6A00` Alibaba Orange console top hairline, `#1366EC` Console Action Blue primary buttons, and crisp `3px–6px` Fusion radii.
-- **Authentic Docs Card (`help.aliyun.com`):** Mirrors Alibaba Cloud's documentation layout with the official `#FF6A00` `[ - ]` logo, `#1366EC` Docs Blue left callout rail, `#F2F8FF` `DOCS` tag, and `Copy MD` (`复制 MD 格式`).
+- **Live Website Favicons (Zero Bundled Proprietary Icons):** By default, Polyglot fetches each site's live favicon at runtime (automatically falling back from console subdomains like `ecs.console.aliyun.com` to `aliyun.com` / `alibabacloud.com`). If you want per-service local icons for personal use, you can optionally place your own SVG files under a local `icons/` folder and reference them with `chip.iconFile`.
+- **Console Card Chrome:** Clean `#FFFFFF` / `#F7F8FA` (Light) and `#1B1F27` / `#202530` (Dark) surfaces, `#D7D8D9` / `#313745` hairlines, `2px #FF6A00` accent top bar, `#1366EC` primary action buttons, and crisp `3px–6px` radii.
+- **Documentation Card (`help.aliyun.com`):** Clean `#1366EC` left callout rail, `#F2F8FF` `DOCS` tag, and `Copy MD` (`复制 MD 格式`).
 
 ## Included Cards (27 Plugins)
 
@@ -54,9 +54,11 @@
 | `aliyun-bailian.yaml` | `bailian.console.*`, `modelstudio.console.*`, `dashscope.console.aliyun.com` | 96 | **Model Market**, **API Docs**, **Generate SDK Call** |
 | `aliyun-dataworks.yaml` | `workbench.data.aliyun.com`, `dataworks.console.*`, `maxcompute.console.*` | 96 | **MaxCompute Docs**, **Optimize ODPS SQL** |
 | `aliyun-docs.yaml` | `help.aliyun.com`, `alibabacloud.com/help` | 95 | **Summarize Doc**, **Terraform / CLI**, **Copy MD** |
-| `aliyun-console.yaml` | `*.console.aliyun.com`, `*.aliyun.com`, `*.alibabacloud.com` | 80 | **Universal Aliyun Fallback** — official `[ - ]` logo + **Ask Agent**, **Aliyun Docs**, **Copy Link** for any unknown product/console/API page |
+| `aliyun-console.yaml` | `*.console.aliyun.com`, `*.aliyun.com`, `*.alibabacloud.com` | 80 | **Universal Aliyun Fallback** — live site favicon + **Ask Agent**, **Aliyun Docs**, **Copy Link** for any unknown product/console/API page |
 
 ## Install in Batch
 In Polyglot: **Settings → Web Chips → Hot-Swappable Style Plugins → Import Suite** → select `suites/aliyun`.
 
-All 27 plugins + 25 official product SVG icons load in one click under a single collapsible **Alibaba Cloud (Aliyun)** suite group.
+All 27 plugins load in one click under a single collapsible **Alibaba Cloud (Aliyun)** suite group.
+
+> **Disclaimer:** Alibaba Cloud, Aliyun, and all referenced service names are trademarks of Alibaba Group Holding Limited and its affiliates. This suite is an independent, unofficial community plugin pack and is not affiliated with or endorsed by Alibaba Cloud.

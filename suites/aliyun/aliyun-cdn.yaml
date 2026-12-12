@@ -1,8 +1,8 @@
 id: aliyun-cdn
 name: Alibaba Cloud CDN / DCDN / ESA
-description: Official Alibaba Cloud CDN icon and XConsole chrome for domain acceleration, edge caching, SSL certs, and cache purge CLI.
+description: Alibaba Cloud CDN console chip and card styling (live website favicon) for domain acceleration, edge caching, SSL certs, and cache purge CLI.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -21,7 +21,6 @@ match:
 chip:
   siteName: Alibaba Cloud CDN
   badge: CDN
-  iconFile: icons/cdn.svg
   labelTemplate: "{seg1} · {slug}"
   tooltip: Alibaba Cloud CDN / DCDN / Edge Security Acceleration (ESA)
   style: outlined

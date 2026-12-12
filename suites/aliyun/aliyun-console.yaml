@@ -1,8 +1,8 @@
 id: aliyun-console
 name: Alibaba Cloud (Generic Fallback)
-description: Universal Alibaba Cloud fallback (priority 80) showing the official Alibaba Cloud logo for any other *.aliyun.com or *.alibabacloud.com product console, OpenAPI Explorer, billing, KMS, WAF, or product page not covered by a dedicated card.
+description: Universal Alibaba Cloud fallback (priority 80) using the live website favicon for any other *.aliyun.com or *.alibabacloud.com product console, OpenAPI Explorer, billing, KMS, WAF, or product page not covered by a dedicated card.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -21,7 +21,6 @@ match:
 chip:
   siteName: Alibaba Cloud
   badge: ALIYUN
-  iconFile: icons/aliyun.svg
   labelTemplate: "{host} · {slug}"
   tooltip: Alibaba Cloud (Generic Product / Console Fallback)
   style: outlined

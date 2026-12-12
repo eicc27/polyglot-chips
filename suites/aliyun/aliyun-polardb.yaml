@@ -1,8 +1,8 @@
 id: aliyun-polardb
 name: Alibaba Cloud PolarDB
-description: Official Alibaba Cloud PolarDB icon and XConsole chrome for pc-* clusters with DMS SQL Diagnostics, CLI inspection, and lock/SQL audit prompts.
+description: Alibaba Cloud PolarDB console chip and card styling (live website favicon) for pc-* clusters with DMS SQL Diagnostics, CLI inspection, and lock/SQL audit prompts.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,7 +17,6 @@ match:
 chip:
   siteName: Alibaba Cloud PolarDB
   badge: PolarDB
-  iconFile: icons/polardb.svg
   labelTemplate: "{seg3} · {seg1}"
   tooltip: Alibaba Cloud PolarDB Cluster Console
   style: outlined

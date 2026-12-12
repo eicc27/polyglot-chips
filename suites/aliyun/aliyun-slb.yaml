@@ -1,8 +1,8 @@
 id: aliyun-slb
 name: Alibaba Cloud SLB / ALB / NLB
-description: Official Alibaba Cloud SLB icon and XConsole chrome covering CLB, ALB, and NLB load balancers with overview deep link and 502/health diagnostics.
+description: Alibaba Cloud SLB console chip and card styling (live website favicon) covering CLB, ALB, and NLB load balancers with overview deep link and 502/health diagnostics.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -21,7 +21,6 @@ match:
 chip:
   siteName: Alibaba Cloud SLB
   badge: SLB
-  iconFile: icons/slb.svg
   labelTemplate: "{seg2} · {q:region}"
   tooltip: Alibaba Cloud Server Load Balancer (CLB / ALB / NLB)
   style: outlined

@@ -1,8 +1,8 @@
 id: aliyun-bailian
 name: Alibaba Cloud Model Studio (Bailian / Qwen)
-description: Official Alibaba Cloud AI icon and XConsole chrome for Bailian / Model Studio (Qwen LLMs, DashScope API keys, RAG & agent apps).
+description: Alibaba Cloud AI console chip and card styling (live website favicon) for Bailian / Model Studio (Qwen LLMs, DashScope API keys, RAG & agent apps).
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: Model Studio (Bailian)
   badge: Bailian
-  iconFile: icons/bailian.svg
   labelTemplate: "{fseg1} · {seg1}"
   tooltip: Alibaba Cloud Model Studio / Bailian (Qwen & DashScope)
   style: outlined

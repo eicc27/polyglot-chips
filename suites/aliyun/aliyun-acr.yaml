@@ -1,8 +1,8 @@
 id: aliyun-acr
 name: Alibaba Cloud ACR (Container Registry)
-description: Official Alibaba Cloud ACR icon and XConsole chrome with verified /instance/repositories deep links and docker login helper.
+description: Alibaba Cloud ACR console chip and card styling (live website favicon) with verified /instance/repositories deep links and docker login helper.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,7 +17,6 @@ match:
 chip:
   siteName: Alibaba Cloud ACR
   badge: ACR
-  iconFile: icons/acr.svg
   labelTemplate: "{seg1} · {seg3}"
   tooltip: Alibaba Cloud Container Registry (ACR)
   style: outlined

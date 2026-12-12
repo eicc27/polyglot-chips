@@ -1,8 +1,8 @@
 id: aliyun-ram
 name: Alibaba Cloud RAM (Access Control)
-description: Official Alibaba Cloud RAM icon and XConsole chrome with verified /users and /policies deep links plus least-privilege policy drafting.
+description: Alibaba Cloud RAM console chip and card styling (live website favicon) with verified /users and /policies deep links plus least-privilege policy drafting.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,7 +17,6 @@ match:
 chip:
   siteName: Alibaba Cloud RAM
   badge: RAM
-  iconFile: icons/ram.svg
   labelTemplate: "{seg1} · {seg2}"
   tooltip: Alibaba Cloud Resource Access Management (RAM)
   style: outlined

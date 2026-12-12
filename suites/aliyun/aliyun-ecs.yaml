@@ -1,8 +1,8 @@
 id: aliyun-ecs
 name: Alibaba Cloud ECS (Elastic Compute Service)
-description: Official Alibaba Cloud ECS icon and XConsole chrome with region instance list deep links, CLI DescribeInstances copy, and host triage.
+description: Alibaba Cloud ECS console chip and card styling (live website favicon) with region instance list deep links, CLI DescribeInstances copy, and host triage.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,7 +17,6 @@ match:
 chip:
   siteName: Alibaba Cloud ECS
   badge: ECS
-  iconFile: icons/ecs.svg
   labelTemplate: "{seg2} · {q:regionId}"
   tooltip: Alibaba Cloud Elastic Compute Service (ECS)
   style: outlined

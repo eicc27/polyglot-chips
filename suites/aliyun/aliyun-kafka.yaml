@@ -1,8 +1,8 @@
 id: aliyun-kafka
 name: Alibaba Cloud Kafka (ApsaraMQ)
-description: Official Alibaba Cloud Kafka icon and XConsole chrome for ApsaraMQ for Kafka instances, topics, consumer groups, and lag triage.
+description: Alibaba Cloud Kafka console chip and card styling (live website favicon) for ApsaraMQ for Kafka instances, topics, consumer groups, and lag triage.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: ApsaraMQ for Kafka
   badge: Kafka
-  iconFile: icons/kafka.svg
   labelTemplate: "{fseg2} · {q:region}"
   tooltip: Alibaba Cloud ApsaraMQ for Kafka
   style: outlined

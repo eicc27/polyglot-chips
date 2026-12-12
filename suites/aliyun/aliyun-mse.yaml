@@ -1,8 +1,8 @@
 id: aliyun-mse
 name: Alibaba Cloud MSE (Nacos & Gateway)
-description: Official Alibaba Cloud MSE icon and XConsole chrome for Nacos config/service registries and Cloud-Native API Gateways.
+description: Alibaba Cloud MSE console chip and card styling (live website favicon) for Nacos config/service registries and Cloud-Native API Gateways.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,7 +17,6 @@ match:
 chip:
   siteName: Alibaba Cloud MSE
   badge: MSE
-  iconFile: icons/mse.svg
   labelTemplate: "{fseg1} · {fseg2}"
   tooltip: Alibaba Cloud Microservices Engine (MSE / Nacos & Gateway)
   style: outlined

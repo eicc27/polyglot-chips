@@ -1,8 +1,8 @@
 id: aliyun-das
 name: Alibaba Cloud DAS (Database Autonomy)
-description: Official Alibaba Cloud DAS icon and XConsole chrome for hdm.console.aliyun.com & das.console.aliyun.com slow SQL, autonomy alerts, and real-time DB diagnostics.
+description: Alibaba Cloud DAS console chip and card styling (live website favicon) for hdm.console.aliyun.com & das.console.aliyun.com slow SQL, autonomy alerts, and real-time DB diagnostics.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: Alibaba Cloud DAS
   badge: DAS
-  iconFile: icons/das.svg
   labelTemplate: "{q:instanceId} · {fseg2}"
   tooltip: Alibaba Cloud Database Autonomy Service (DAS / HDM)
   style: outlined

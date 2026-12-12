@@ -1,8 +1,8 @@
 id: aliyun-dts
 name: Alibaba Cloud DTS (Data Transmission)
-description: Official Alibaba Cloud DTS icon and XConsole chrome for database migration, real-time binlog sync, and change tracking pipelines.
+description: Alibaba Cloud DTS console chip and card styling (live website favicon) for database migration, real-time binlog sync, and change tracking pipelines.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: Alibaba Cloud DTS
   badge: DTS
-  iconFile: icons/dts.svg
   labelTemplate: "{fseg2} · {q:region}"
   tooltip: Alibaba Cloud Data Transmission Service (DTS)
   style: outlined

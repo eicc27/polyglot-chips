@@ -1,8 +1,8 @@
 id: aliyun-redis
 name: Alibaba Cloud Tair / Redis
-description: Official Alibaba Cloud Redis KVStore icon and XConsole chrome for /Redis/instance/{RegionId}/{InstanceId} with CLI and hot-key triage.
+description: Alibaba Cloud Redis KVStore console chip and card styling (live website favicon) for /Redis/instance/{RegionId}/{InstanceId} with CLI and hot-key triage.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: Tair (Redis)
   badge: Redis
-  iconFile: icons/redis.svg
   labelTemplate: "{seg4} · {seg3}"
   tooltip: Alibaba Cloud Tair / ApsaraDB for Redis Console
   style: outlined

@@ -1,8 +1,8 @@
 id: aliyun-oss
 name: Alibaba Cloud OSS (Object Storage Service)
-description: Official Alibaba Cloud OSS icon and XConsole chrome with verified /object and /data-security/cors deep links plus ossutil URI copy.
+description: Alibaba Cloud OSS console chip and card styling (live website favicon) with verified /object and /data-security/cors deep links plus ossutil URI copy.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,7 +17,6 @@ match:
 chip:
   siteName: Alibaba Cloud OSS
   badge: OSS
-  iconFile: icons/oss.svg
   labelTemplate: "{seg3} · {seg2}"
   tooltip: Alibaba Cloud Object Storage Service (OSS)
   style: outlined

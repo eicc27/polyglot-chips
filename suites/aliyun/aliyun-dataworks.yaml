@@ -1,8 +1,8 @@
 id: aliyun-dataworks
 name: Alibaba Cloud DataWorks / MaxCompute
-description: Official Alibaba Cloud DataWorks icon and XConsole chrome for DataStudio, MaxCompute (ODPS) SQL tasks, and scheduled DAG workflows.
+description: Alibaba Cloud DataWorks console chip and card styling (live website favicon) for DataStudio, MaxCompute (ODPS) SQL tasks, and scheduled DAG workflows.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -20,7 +20,6 @@ match:
 chip:
   siteName: DataWorks / MaxCompute
   badge: DataWorks
-  iconFile: icons/dataworks.svg
   labelTemplate: "{seg1} · {slug}"
   tooltip: Alibaba Cloud DataWorks & MaxCompute (ODPS)
   style: outlined

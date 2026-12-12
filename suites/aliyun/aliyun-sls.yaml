@@ -1,8 +1,8 @@
 id: aliyun-sls
 name: Alibaba Cloud SLS (Simple Log Service)
-description: Official Alibaba Cloud SLS icon and XConsole chrome with project/logstore parsing, Dashboards/Alerts deep links, and SLS SQL error diagnostics.
+description: Alibaba Cloud SLS console chip and card styling (live website favicon) with project/logstore parsing, Dashboards/Alerts deep links, and SLS SQL error diagnostics.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: Alibaba Cloud SLS
   badge: SLS
-  iconFile: icons/sls.svg
   labelTemplate: "{seg3}/{seg5} · {q:slsRegion}{q:region}"
   tooltip: Alibaba Cloud Simple Log Service (SLS)
   style: outlined

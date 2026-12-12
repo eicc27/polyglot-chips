@@ -1,8 +1,8 @@
 id: aliyun-fc
 name: Alibaba Cloud Function Compute (FC)
-description: Official Alibaba Cloud Function Compute icon and XConsole chrome with regional /functions deep link and cold-start troubleshooting.
+description: Alibaba Cloud Function Compute console chip and card styling (live website favicon) with regional /functions deep link and cold-start troubleshooting.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: Function Compute
   badge: FC
-  iconFile: icons/fc.svg
   labelTemplate: "{slug} · {seg1}"
   tooltip: Alibaba Cloud Function Compute (FC 3.0)
   style: outlined

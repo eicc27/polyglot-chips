@@ -1,8 +1,8 @@
 id: aliyun-vpc
 name: Alibaba Cloud VPC (Networking)
-description: Official Alibaba Cloud VPC icon and XConsole chrome for VPCs, vSwitches, NAT Gateways, Route Tables, and EIPs.
+description: Alibaba Cloud VPC console chip and card styling (live website favicon) for VPCs, vSwitches, NAT Gateways, Route Tables, and EIPs.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -17,7 +17,6 @@ match:
 chip:
   siteName: Alibaba Cloud VPC
   badge: VPC
-  iconFile: icons/vpc.svg
   labelTemplate: "{seg1} · {seg2}"
   tooltip: Alibaba Cloud Virtual Private Cloud (VPC)
   style: outlined

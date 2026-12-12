@@ -1,8 +1,8 @@
 id: aliyun-rocketmq
 name: Alibaba Cloud RocketMQ (ApsaraMQ)
-description: Official Alibaba Cloud MQ icon and XConsole chrome with verified Topics and Consumer Groups deep links for /instance/{region}/{instanceId}.
+description: Alibaba Cloud MQ console chip and card styling (live website favicon) with verified Topics and Consumer Groups deep links for /instance/{region}/{instanceId}.
 author: polyglot-chips
-version: 1.1.0
+version: 1.2.0
 suite: aliyun
 suiteName: Alibaba Cloud (Aliyun)
 enabled: true
@@ -19,7 +19,6 @@ match:
 chip:
   siteName: ApsaraMQ for RocketMQ
   badge: RocketMQ
-  iconFile: icons/rocketmq.svg
   labelTemplate: "{seg3} · {seg2}"
   tooltip: Alibaba Cloud ApsaraMQ for RocketMQ
   style: outlined
